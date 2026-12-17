@@ -1,0 +1,231 @@
+/* Wide projectors, laptop screens and portrait displays share a single stage.
+   Reflow controls in short windows rather than shrinking hit targets. */
+@media (min-width:1700px) and (min-height:960px) {
+ :root {--rail:130px;--head:88px;--small:14px;font-size:15px}
+ .head nav button {font-size:16px}
+ .algorithms button {font-size:16px;height:40px}
+ .play {width:58px;height:58px}
+ .icon,.toolrow button {height:46px;width:46px}
+ .icon .lucide {height:21px;width:21px}
+ .player {gap:9px}
+ .meta strong {font-size:17px}
+ .scene-pick,.summary {top:calc(var(--head) + 48px)}
+}
+@media (min-width:891px) and (max-width:1300px) {
+ :root {--head:67px;--rail:95px}
+ .head nav {gap:24px}
+ .summary,.scene-pick {top:calc(var(--head) + 26px)}
+ .analyzing .player {gap:1px}
+ .analyzing .steps label {display:none}
+ .analyzing .player .edge {display:none}
+ .analyzing .algorithms button {min-width:64px;padding:0 12px}
+ .analysis {right:14px;padding:19px 16px;width:calc(var(--inset) - 12px)}
+ .analyzing .gesture {display:none}
+ .analyzing .player .rate {left:100%}
+}
+@media (min-width:891px) and (max-width:1080px) {
+ .analyzing .steps b,.analyzing .algorithms svg {display:none}
+ .analysis table {font-size:12px}
+ .analysis .hub-row {gap:6px}
+ .analyzing .algorithms button {padding:0 8px}
+ .actions .import span {display:none}
+ .actions .import {width:36px;margin:0}
+ .actions .sep {margin:0 5px}
+ .player {gap:1px}
+ .rate {left:calc(100% + 6px)}
+ .head nav {gap:18px}
+ .head nav button {gap:6px}
+}
+@media (max-height:820px) {
+ :root {--head:64px;--rail:86px}
+ .scene-pick,.summary {top:calc(var(--head) + 24px)}
+ .scene-toggle {font-size:27px;margin:5px 0}
+ .summary strong {font-size:26px}
+ .base-info {bottom:calc(var(--rail) + 32px)}
+ .tools {top:48%;gap:8px}
+ .analysis {top:calc(var(--head) + 15px);bottom:16px;padding-top:18px}
+ .analysis table {margin:12px 0 8px}
+ .analysis td {padding:6px 0}
+ .analysis .subtabs {margin:6px 0}
+ .analysis .hub-row {height:38px}
+ .analysis .wide {margin-top:14px}
+ .fault-info,.live-step {bottom:calc(var(--rail) + 63px)}
+ .track .weights {height:14px}
+}
+@media (max-width:890px) {
+ :root {--edge:26px;--rail:90px;--head:66px}
+ .identity {gap:8px}
+ .identity b {display:none}
+ .head nav {gap:22px}
+ .head nav button {font-size:14px;gap:7px}
+ .actions .import span,.actions .sep {display:none}
+ .actions .import {width:42px;margin:0}
+ .actions .icon,.actions .import {height:44px;width:39px}
+ .actions {margin-right:-8px;gap:0}
+ .player {gap:0}
+ .player .edge {display:none}
+ .player .play {margin:0 6px}
+ .steps>label {display:none}
+ .base-info .gesture {display:none}
+ .algorithms button {min-width:70px;font-size:14px;gap:7px;padding:0 11px}
+ .rate {left:calc(100% + 4px)}
+ .steps {gap:6px}
+ .steps b {font-size:14px}
+ .steps strong {font-size:16px}
+ .steps .icon {margin-left:1px}
+ .analyzing {--inset:0px}
+ .analysis {right:var(--edge);width:min(348px,85vw);top:calc(var(--head) + 18px);bottom:calc(var(--rail) + 32px)}
+ .analyzing .tools {display:none}
+ .compass {display:none}
+ .tools {top:48%}
+ .toolrow button {width:36px;height:42px}
+ .toolrow {padding:2px}
+ .scene-pick,.summary {top:calc(var(--head) + 28px)}
+ .summary {gap:15px}
+ .summary strong {font-size:23px}
+ .scene-toggle {font-size:26px}
+ .key {gap:17px}
+}
+@media (max-width:740px) {
+ .identity span {font-size:20px}
+ .identity img {width:29px}
+ .head nav {gap:13px}
+ .head nav button svg {display:none}
+ .steps b {display:none}
+ .algorithms svg {display:none}
+ .algorithms button {min-width:58px;padding:0 8px}
+ .fault-info {gap:10px;padding:10px 14px;max-width:93vw}
+ .cut {gap:10px;flex-wrap:wrap;justify-content:center}
+}
+@media (max-width:640px) {
+ :root {--edge:18px;--rail:128px;--head:104px;--small:12px;--nav-h:44px}
+ .head {height:60px}
+ .head nav {position:absolute;top:100%;height:45px;width:100%;left:0;transform:none;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 var(--edge);gap:5px}
+ .head nav button {gap:6px;font-size:13px;letter-spacing:0}
+ .head nav button svg {display:block;width:15px}
+ .identity b {display:block;font-size:11px;letter-spacing:.15em}
+ .actions .icon,.actions .import {width:40px;height:44px}
+ .actions .icon svg {width:17px}
+ .algorithms svg {display:none}
+ .scene-pick,.summary {top:calc(var(--head) + 20px)}
+ .scene-pick::before {
+   position:absolute;inset:-20px -32px -27px -36px;z-index:-1;content:"";pointer-events:none;
+   background:radial-gradient(ellipse at 46% 59%,#061324ca 0%,#06132491 46%,transparent 73%);
+ }
+ .scene-toggle {font-size:23px;margin:0;gap:5px;min-height:42px}
+ .scene-toggle span {max-width:44vw}
+ .scene-toggle svg {width:16px}
+ .captionline {gap:6px;font-size:12px}
+ .type {display:none}
+ .meta {font-size:12px;white-space:nowrap;color:#f1f8ff}
+ .meta i {height:11px;margin:0 9px}
+ .meta strong {font-size:12px;margin:0}
+ .summary {flex-direction:column;gap:4px;align-items:flex-end}
+ .summary label {font-size:12px;color:#bed5df}
+ .summary strong {display:inline;margin-left:8px;font-size:17px}
+ .summary>div:first-child strong {display:block;font-size:22px;margin:3px 0}
+ .summary>i {display:none}
+ .scene-list {max-height:calc(100svh - 265px);max-width:calc(100vw - var(--edge)*2)}
+ .tools {top:auto;bottom:calc(var(--rail) + 73px);transform:none;right:10px}
+ .toolrow {display:flex;border-radius:8px}
+ .toolrow button {width:42px;height:44px}
+ .toolrow i,.toolrow button:nth-of-type(3),.toolrow button:nth-of-type(4) {display:none}
+ .toolrow button .lucide {width:17px;height:17px}
+ .layers {bottom:0;right:48px}
+ .base-info {bottom:calc(var(--rail) + 33px);font-size:11px}
+ .key {gap:12px;flex-wrap:wrap;line-height:1.3}
+ .key span {gap:6px}
+ .key .pipe {width:15px}
+ .key .important {width:6px;height:6px}
+ .breaking .key span:first-child {display:none}
+ .track .weights {height:12px}
+ .transport {height:calc(var(--rail) + env(safe-area-inset-bottom));bottom:0}
+ .deck {align-items:flex-start;padding-top:13px}
+ .algorithms {padding:2px;border-radius:7px}
+ .algorithms button {font-size:13px;height:39px;min-width:60px}
+ .steps {height:45px;gap:4px}
+ .steps .icon {width:44px;height:44px;margin-right:-8px}
+ .steps strong {font-size:15px}
+ .steps b {display:block;font-size:13px}
+ .player {top:64px;align-items:center;gap:1px}
+ .player .icon {width:40px;height:44px}
+ .player .edge {display:flex}
+ .player .play {width:46px;height:46px;margin:0 8px}
+ .player .icon svg {width:17px;height:17px}
+ .player .rate {left:100%}
+ .rate-menu {transform:none;left:auto;right:0}
+ .speed {min-width:54px;height:44px;font-size:14px;gap:3px}
+ .analysis {left:12px;right:12px;width:auto;max-width:none;top:calc(var(--head) + 12px);bottom:14px;padding:18px 21px;z-index:8}
+ .analysis .hub-row {height:44px}
+ .analyzing .inspect {z-index:9;top:auto;bottom:32px;transform:none;left:32px}
+ .inspect {top:auto;left:var(--edge);bottom:calc(var(--rail) + 64px);width:204px;transform:none;padding:15px 16px}
+ .inspect h2 {font-size:19px;margin:0}
+ .inspect .pair {margin-top:11px}
+ .inspect .primary {padding:0 12px}
+ .inspect .close {right:5px;top:5px}
+ .metricline {font-size:13px;line-height:1.65}
+ .fault-info,.fault-info.settled,.live-step {bottom:calc(var(--rail) + 58px);font-size:12px;min-height:38px;max-width:calc(100% - 70px);transform:none;left:var(--edge);padding:8px 10px;white-space:normal;gap:6px;flex-wrap:wrap}
+ .fault-info .cut {font-size:12px;gap:4px 9px;justify-content:flex-start}
+ .fault-info .secondary {display:none}
+ .live-step {padding:4px 7px;gap:6px}
+ .live-step span:nth-of-type(2) {display:none}
+ .live-step .icon {margin:0;height:31px;width:28px}
+ .toast {width:max-content;bottom:24%;font-size:13px}
+ .pointer-tag {display:none}
+ .dialog {padding:21px}
+ .dialog h2,.analysis h2 {font-size:20px}
+ .dialog .secondary {padding:0 8px;font-size:13px}
+ .dialog p,.dialog li {font-size:13px}
+ .shortcuts {gap:7px}
+ .shortcuts div {font-size:12px}
+ .pipe-caption b {display:none}
+ .pipe-caption span {font-size:11px;padding:0 5px;line-height:22px}
+ .node-caption span {top:14px;width:21px;height:21px;left:-10px;font-size:12px}
+ .compat {top:calc(var(--head) + 110px);bottom:auto}
+}
+@media (max-width:367px) {
+ :root {--edge:14px}
+ .identity b {display:none}
+ .head nav button {font-size:12px}
+ .player .icon {width:42px}
+ .player .edge {display:none}
+ .actions .icon,.actions .import {width:37px}
+ .dialog {padding:17px}
+ .dialog .examples {gap:6px}
+ .dialog .examples a {padding:0 2px;gap:3px;font-size:12px}
+ .shortcuts {grid-template-columns:1fr}
+ .meta,.meta strong {font-size:11px}
+ .meta i {margin:0 6px}
+ .steps b {font-size:12px}
+}
+@media (max-height:650px) and (min-width:641px) {
+ :root {--head:54px;--rail:69px;--edge:22px}
+ .summary,.scene-pick {top:calc(var(--head) + 17px)}
+ .scene-toggle {font-size:22px;margin:2px 0}
+ .summary strong {font-size:22px}
+ .meta,.meta strong,.base-info {font-size:12px}
+ .compass,.base-info .gesture {display:none}
+ .base-info {bottom:calc(var(--rail) + 27px)}
+ .tools {top:48%}
+ .toolrow button {height:35px;width:35px}
+ .player .play {width:43px;height:43px}
+ .analysis {padding:16px}
+ .inspect {top:42%;padding:14px}
+ .fault-info,.live-step {bottom:calc(var(--rail) + 54px)}
+ .algorithms button {height:32px}
+}
+@media (max-height:520px) {
+ .captionline,.meta,.base-info,.head .identity b,.tools .compass {display:none}
+ .summary div:last-child,.summary i {display:none}
+ .scene-toggle,.summary strong {font-size:18px;margin:0}
+ .summary strong {display:inline;margin-left:9px}
+ .summary,.scene-pick {top:calc(var(--head) + 10px)}
+ .tools .toolrow button:nth-of-type(3),.tools .toolrow button:nth-of-type(4),.tools .toolrow i {display:none}
+ .fault-info,.live-step {bottom:calc(var(--rail) + 25px);min-height:32px;font-size:12px;padding:5px 12px}
+ .inspect {top:46%;transform:translateY(-47%);width:217px}
+ .inspect .metricline {line-height:1.4}
+ .inspect h2 {font-size:17px;margin:0}
+ .inspect .pair {margin-top:9px}
+ .scene-list {max-height:calc(100svh - 135px)}
+ .menu {max-height:65svh}
+}
