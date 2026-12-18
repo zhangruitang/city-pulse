@@ -1,6 +1,8 @@
-* text=auto
+* text=auto eol=lf
 cpp/CityPipe.cpp -text
 *.csv text eol=lf
 *.f32 binary
+*.wasm binary
+*.cmd text eol=crlf
 *.jpg binary
 *.png binary

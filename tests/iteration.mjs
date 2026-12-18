@@ -219,6 +219,15 @@ try{
  await exists('.algorithms')
  await hit('导入 CSV')
  const file=process.env.PULSE_LARGE_FIXTURE||resolve('data/aurora.csv')
+ const sample=p.getByRole('button',{name:/百万节点/})
+ if(await sample.count()){
+   const pending=p.waitForEvent('download')
+   await sample.evaluate(el=>el.click())
+   const input=await pending
+   assert.equal(input.suggestedFilename(),'aurora.csv')
+   assert.ok(readFileSync(await input.path()).equals(readFileSync('data/aurora.csv')))
+   console.log('Browser-generated CSV matches data/aurora.csv')
+ }
  await $('input[type=file]').setInputFiles(file)
  await exists('.intro')
  await hit('跳过开场')

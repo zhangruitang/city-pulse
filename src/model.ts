@@ -87,15 +87,6 @@ export const idText = (n: number) => String(n).padStart(4,'0')
 export const timing = (us: number) => us < 1000 ? us + ' μs' : (us/1000).toFixed(2) + ' ms'
 export const percent = (v: number) => (v*100).toFixed(2) + '%'
 
-export async function api<T>(where: string, data?: unknown): Promise<T> {
-  const res = await fetch('/api/'+where, {
-    method: 'POST', body: data instanceof File ? data : JSON.stringify(data ?? {})
-  })
-  const json = await res.json()
-  if (!res.ok) throw new Error(json.error || '无法连接本地计算服务。')
-  return json
-}
-
 // Topology layout data for the already selected, acyclic undirected forest.
 // Each row of a component is visited once, including isolated vertices.
 export function branchMap(n:number,edges:Edge[],roots:number[]) {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed} from 'vue'
-import {Crosshair} from 'lucide-vue-next'
+import {Crosshair} from '@lucide/vue'
 import {fmt,idText,type Incident} from './model'
 import {CUT_AT,REPAIRED_AT} from './regions'
 const props=defineProps<{event:Incident,phase:number}>()

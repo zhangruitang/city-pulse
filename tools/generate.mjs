@@ -16,7 +16,7 @@ function save(name, points, rows) {
   console.log(name, points.length, rows.length)
 }
 
-function makeCity(name, n, m) {
+async function makeCity(name, n, m) {
   const sites = [], pipes = [], pairs = new Set(), zones = []
   const island = name === 'islands'
   const bay = name === 'bay'
@@ -141,14 +141,23 @@ function makeCity(name, n, m) {
     const j=Math.floor(rnd()*(i+1))
     ;[pipes[i],pipes[j]]=[pipes[j],pipes[i]]
   }
-  if(name==='ridge')mountain(sites,pipes)
+  if(name==='ridge')await saveTerrain(name,mountain(sites,pipes))
   else save(name,sites,pipes)
 }
-makeCity('bay',1200,14400)
-makeCity('ridge',360,2160)
-makeCity('islands',450,2700)
+async function saveTerrain(name,{csv,positions}){
+  writeFileSync('data/'+name+'.csv',new Uint8Array(await csv.arrayBuffer()))
+  const xyz=new Float32Array(positions)
+  const n=xyz.length/4
+  if(n>100000)writeFileSync('data/'+name+'.f32',new Uint8Array(positions))
+  else writeFileSync('data/'+name+'.json',JSON.stringify(Array.from({length:n},(_,i)=>
+    Array.from(xyz.subarray(i*4,i*4+4),v=>+v.toFixed(3)))))
+  console.log(name,n,'nodes')
+}
+await makeCity('bay',1200,14400)
+await makeCity('ridge',360,2160)
+await makeCity('islands',450,2700)
 twoDistricts(save)
 save('classic',[[-78,1,18,2],[-42,4,-40,3],[0,8,10,3],[39,4,-38,3],[76,2,24,2]],
   [[2,3,4],[4,5,2],[1,3,3],[3,5,8],[1,2,1],[3,4,6]])
 fourJunctions(save)
-aurora()
+await saveTerrain('aurora',aurora())

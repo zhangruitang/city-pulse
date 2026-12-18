@@ -36,6 +36,7 @@ function licenses(){
   }
   return Buffer.from(contents.join('\n\n---------------------------------------\n\n'))
 }
+mkdirSync('build',{recursive:true})
 const licenseFile='build/node-'+process.version+'-LICENSE.txt'
 if(!existsSync(licenseFile)){
   const url='https://raw.githubusercontent.com/nodejs/node/'+process.version+'/LICENSE'
@@ -51,8 +52,8 @@ const portable={
   ...from([...common,'server/api.mjs','server/start.mjs','build/pulse-engine.exe',...tree('dist')]),
   'runtime/node.exe':read(process.execPath),'runtime/LICENSE.txt':read(licenseFile),'THIRD-PARTY.txt':licenses()
 }
-const source=from([...common,'cpp/CityPipe.cpp','README.md','package.json','package-lock.json','index.html',
-  '.gitignore','tsconfig.json','vite.config.ts',...['src','tools','tests','server','public','docs'].flatMap(d=>existsSync(d)?tree(d):[])])
+const source=from([...common,'cpp/CityPipe.cpp','cpp/study.hpp','README.md','.gitattributes','package.json','package-lock.json','index.html',
+  '.gitignore','tsconfig.json','vite.config.ts',...['src','tools','tests','server','public','web','docs'].flatMap(d=>existsSync(d)?tree(d):[])])
 const sums=[zip('PULSE',portable),zip('PULSE-Source',source)]
 writeFileSync('release/SHA256SUMS.txt',sums.join('\r\n')+'\r\n')
 console.log('Verified all archived files · Node',process.version)

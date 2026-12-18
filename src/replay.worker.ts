@@ -5,7 +5,7 @@ self.onmessage = async ({data}:{data:{input:ReplayInput,file?:File,scene:string}
     const {input,scene}=data
     let file:Blob|undefined=data.file
     if(!file&&Array.isArray(input.prim.order)){
-      const response=await fetch('/samples/'+scene+'.csv')
+      const response=await fetch(import.meta.env.BASE_URL+'samples/'+scene+'.csv')
       if(!response.ok)throw Error('读取场景失败')
       file=await response.blob()
     }

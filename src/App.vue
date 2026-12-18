@@ -7,8 +7,9 @@ import {
   Orbit, X, RotateCcw, AlertTriangle, MousePointer2, Move3d, FileUp, Download,
   ArrowUpRight, Crosshair, MapPin, LoaderCircle, Route, Search, Scan, Projector,
   CircleDot, Mouse, Waypoints, TrendingUp, ChartSpline, Eye, EyeOff
-} from 'lucide-vue-next'
+} from '@lucide/vue'
 import { scenes, fmt, idText, percent, timing, type Layer, type Mode } from './model'
+import { browserEngine } from './engine'
 import { useLab } from './useLab'
 import { edgeAt,weightAt } from './packed'
 import { sortingId } from './replay'
@@ -58,6 +59,17 @@ const smallSelection=computed(()=>{
   if(plan.value&&plan.value.n<=8)for(let i=0;i<step.value;i++)ids.add(edgeAt(data.value,i)[0])
   return ids
 })
+const sampleBase=import.meta.env.BASE_URL+'samples/'
+const generating=ref(false)
+async function downloadLarge(){
+  if(!browserEngine||generating.value)return
+  generating.value=true
+  try{
+    const {generateCSV}=await browserEngine()
+    saveCSV('极昼大陆',[await generateCSV()],'aurora.csv')
+  }catch{notify('生成失败，请检查设备可用内存。')}
+  finally{generating.value=false}
+}
 const titleLabel=computed(()=>sceneId.value==='upload'?'本地文件':'管网场景')
 const over=computed(()=>!onlyArt.value&&intro.value===1&&plan.value)
 const showHint=computed(()=>!playing.value&&hover.value&&!chosen.value&&!onlyArt.value&&!popup.value&&!busy.value&&!focus.value&&phase.value===1)
@@ -424,7 +436,7 @@ function moveMode(m:Mode){ switchMode(m);pane.value='rank' }
         <button class="icon close" aria-label="关闭窗口" @click="popup=''"><X/></button>
         <template v-if="popup==='import'">
           <h2>导入管网</h2>
-          <p>读取 CSV 文件，用两种算法重新规划。</p>
+          <p>{{browserEngine?'CSV 只在当前浏览器内读取，不会上传。':'文件由本机的 C++ 引擎读取，处理后清理临时副本。'}}</p>
           <input type="file" ref="fileInput" accept=".csv,text/csv" hidden @change="importFile(fileInput?.files?.[0])">
           <button class="drop" :class="{dragOver}" @click="fileInput?.click()" @dragover.prevent="dragOver=true" @dragleave.prevent="dragOver=false" @drop.prevent="dragOver=false;importFile($event.dataTransfer?.files?.[0])" :disabled="busy">
             <FileUp :size="29"/><b>{{busy?'正在读取…':'选择或拖入 CSV 文件'}}</b><span>最多 100 万节点、300 万条管道、96 MiB</span>
@@ -432,10 +444,11 @@ function moveMode(m:Mode){ switchMode(m);pane.value='rank' }
           <p v-if="loadError" class="error" role="alert">{{loadError}}</p>
           <p>首行写节点数、管道数。之后每行写起点、终点、整数权重，用英文逗号分隔。编号从 1 开始，无表头。</p>
           <div class="examples">
-            <a class="secondary" href="/samples/tiny.csv"><Download :size="16"/>四点样例</a>
-            <a class="secondary" href="/samples/classic.csv"><Download :size="16"/>五节点双环</a>
-            <a class="secondary" href="/samples/bay.csv"><Download :size="16"/>江湾新区</a>
-            <a class="secondary" href="/samples/aurora.csv" title="极昼大陆 · 100 万节点，300 万条管道"><Download :size="16"/>百万节点 · 47 MiB</a>
+            <a class="secondary" download :href="sampleBase+'tiny.csv'"><Download :size="16"/>四点样例</a>
+            <a class="secondary" download :href="sampleBase+'classic.csv'"><Download :size="16"/>五节点双环</a>
+            <a class="secondary" download :href="sampleBase+'bay.csv'"><Download :size="16"/>江湾新区</a>
+            <button v-if="browserEngine" class="secondary" :disabled="generating" @click="downloadLarge" title="极昼大陆 · 100 万节点，300 万条管道"><Download :size="16"/>{{generating?'生成中…':'百万节点 · 47 MiB'}}</button>
+            <a v-else class="secondary" download :href="sampleBase+'aurora.csv'" title="极昼大陆 · 100 万节点，300 万条管道"><Download :size="16"/>百万节点 · 47 MiB</a>
           </div>
         </template>
         <template v-if="popup==='help'">

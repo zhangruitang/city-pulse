@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed,ref} from 'vue'
-import {ArrowRight, CornerDownRight, LocateFixed, Projector, RotateCcw} from 'lucide-vue-next'
+import {ArrowRight, CornerDownRight, LocateFixed, Projector, RotateCcw} from '@lucide/vue'
 import {fmt,type Study} from './model'
 import type {ReplayIndex} from './replay'
 

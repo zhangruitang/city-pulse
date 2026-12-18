@@ -81,7 +81,7 @@
 .dialog ul {padding:0;list-style:none}
 .dialog li b {font-weight:500;color:var(--silver);margin-right:10px}
 .examples {margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px}
-.examples a {padding:0 4px;gap:6px}
+.examples .secondary {padding:0 4px;gap:6px}
 .dialog p.error {color:#ffb985}
 .dialog h2 {font-size:23px}
 .drop {border-radius:9px;border:1px dashed #43766d;background:#4ae8c30a;padding:24px 10px;flex-direction:column;width:100%;margin:20px 0 10px}

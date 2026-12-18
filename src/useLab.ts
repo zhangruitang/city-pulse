@@ -1,6 +1,7 @@
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, shallowRef, watch } from 'vue'
-import { edgeAt,endpoints,weightAt,receiveStudy,replaceEdge,searchEdges,type Order,type Sites } from './packed'
-import { api, locate, scenes, classic, type Edge, type Study, type Algorithm, type Incident, type FaultLog,
+import { edgeAt,endpoints,weightAt,replaceEdge,searchEdges,type Order,type Sites } from './packed'
+import { api, release, browserEngine } from './engine'
+import { locate, scenes, classic, type Edge, type Study, type Algorithm, type Incident, type FaultLog,
   type Mode, type Layer, type Illustration, type Hub } from './model'
 import { Stage } from './render/stage'
 import { ranksIfSame } from './render/lod'
@@ -173,9 +174,6 @@ export function useLab() {
       current.postMessage({n,ends},[ends.buffer])
     }else current.postMessage({n,edges:data.value})
   }
-  function release(sid:string|undefined) {
-    if (sid) navigator.sendBeacon('/api/close',JSON.stringify({sid}))
-  }
   function unselect(){
     chosen.value=null;hover.value=null;focus.value=0
   }
@@ -201,9 +199,8 @@ export function useLab() {
     try {
       const study=await api<Study>('open/'+source,file)
       if(!alive){ release(study.sid);return }
-      try{await receiveStudy(study,source)}catch(e){release(study.sid);throw e}
-      if(!alive){release(study.sid);return}
-      const locations=locate(study)
+      let locations:Sites
+      try{locations=locate(study)}catch(e){release(study.sid);throw e}
       release(plan.value?.sid)
       plan.value=study
       replay.prepare(study,source,file)
@@ -217,7 +214,7 @@ export function useLab() {
       restartStudy()
       if(!reduced)showIntro()
     }catch(err){
-      loadError.value=err instanceof Error?err.message:'数据读取失败，请检查本机服务。'
+      loadError.value=err instanceof Error?err.message:'数据读取失败，请重新载入场景。'
       if(!file&&plan.value)notify(loadError.value)
     }finally{
       busy.value=false
@@ -587,7 +584,7 @@ export function useLab() {
     window.addEventListener('resize',resize)
     document.addEventListener('visibilitychange',visibility)
     window.addEventListener('pagehide',leave)
-    keepAlive=window.setInterval(()=>{
+    if(!browserEngine)keepAlive=window.setInterval(()=>{
       if(plan.value&&!document.hidden)void api('keep',{sid:plan.value.sid}).catch(()=>{})
     },180000)
     raf=requestAnimationFrame(frame)

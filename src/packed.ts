@@ -84,20 +84,6 @@ export function decodeStudy(study:Study,packet:ArrayBuffer,positions?:ArrayBuffe
   study.kruskal.order={ids:kruskal,pipes,length:size}
   if(positions)study.locations={coordinates:new Float32Array(positions),length:n}
 }
-export async function receiveStudy(study:Study,scene:string){
-  if(!study.packed)return
-  const get=async(url:string,init?:RequestInit)=>{
-    const r=await fetch(url,init)
-    if(!r.ok)throw Error('未能载入完整管网，请重新选择场景')
-    return r.arrayBuffer()
-  }
-  const [packet,xyz]=await Promise.all([
-    get('/api/packet',{method:'POST',body:JSON.stringify({sid:study.sid})}),
-    scene==='aurora'?get('/samples/aurora.f32'):undefined
-  ])
-  decodeStudy(study,packet,xyz)
-}
-
 // Compact adjacency for layout and centrality of the ALREADY selected
 // forest. CSR avoids a million child arrays and recursion on very long paths.
 export function endpoints(order:Order){

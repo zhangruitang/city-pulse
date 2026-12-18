@@ -1,6 +1,5 @@
 // Synthetic geography, not a solution file. All candidate pairs go to CSV.
 // The two planners and every repair read it through the same C++ CSV input.
-import {closeSync,openSync,writeFileSync,writeSync} from 'node:fs'
 function seeded(seed) {
   return () => {
     seed=(seed+0x6d2b79f5)|0
@@ -108,29 +107,24 @@ function network(n,m,rnd){
       }
     }
   }
-  function save(name){
+  function finish(){
     if(count!==n||edges!==m)throw Error('Graph size mismatch '+[count,edges])
     const order=Uint32Array.from({length:m},(_,i)=>i)
     for(let i=m-1;i>0;i--){
       const j=Math.floor(rnd()*(i+1)),k=order[i]
       order[i]=order[j];order[j]=k
     }
-    const handle=openSync('data/'+name+'.csv','w')
+    const pieces=[]
     let chunk=n+','+m+'\n'
-    try{
-      for(let i=0;i<m;i++){
-        const row=order[i]
-        chunk+=pairs[2*row]+','+pairs[2*row+1]+','+weights[row]+'\n'
-        if(chunk.length>131072){writeSync(handle,chunk);chunk=''}
-      }
-      if(chunk)writeSync(handle,chunk)
-    }finally{closeSync(handle)}
-    if(n>100000)writeFileSync('data/'+name+'.f32',Buffer.from(xyz.buffer))
-    else writeFileSync('data/'+name+'.json',JSON.stringify(Array.from({length:n},(_,i)=>
-      Array.from(xyz.subarray(i*4,i*4+4),v=>+v.toFixed(3)))))
-    console.log(name,count,edges)
+    for(let i=0;i<m;i++){
+      const row=order[i]
+      chunk+=pairs[2*row]+','+pairs[2*row+1]+','+weights[row]+'\n'
+      if(chunk.length>131072){pieces.push(chunk);chunk=''}
+    }
+    pieces.push(chunk)
+    return {csv:new Blob(pieces,{type:'text/csv'}), positions:xyz.buffer}
   }
-  return {point,link,fill,save,xyz,get count(){return count}}
+  return {point,link,fill,finish,xyz,get count(){return count}}
 }
 
 export function mountain(sites,roads){
@@ -141,7 +135,7 @@ export function mountain(sites,roads){
   const terrain=(x,z)=>Math.cos(z*.084+x*.018)*1.8 + Math.sin(x*.095)*1.1 + Math.sin(z*.1-x*.043)*2.6 +
     Math.cos(.045*x-.047*z)*11 + Math.sin(.061*x+.016*z)*6 + .25 + rnd()*.95
   a.fill(30000,6.2,1,6,terrain)
-  a.save('ridge')
+  return a.finish()
 }
 
 export function aurora(){
@@ -208,5 +202,5 @@ export function aurora(){
   a.fill(10000,2.55,1,3)
   a.fill(100000,.675,1,3)
   a.fill(1000000,.186,1,3)
-  a.save('aurora')
+  return a.finish()
 }

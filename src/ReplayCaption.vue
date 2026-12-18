@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Crosshair, GitMerge, ListOrdered, Radio, ScanLine, Check } from 'lucide-vue-next'
+import { Crosshair, GitMerge, ListOrdered, Radio, ScanLine, Check } from '@lucide/vue'
 import { fmt,type Study } from './model'
 import {beginsComponent,type Action} from './replay'
 import {labels} from './regions'
